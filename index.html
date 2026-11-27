@@ -1,0 +1,4280 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#000000">
+    <meta name="description" content="Girish Lade — Independent UI/UX Designer, Full-Stack Developer, Creative Technologist and Founder of LadeStack.">
+
+    <title>Girish Lade — Design Without Limits</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;0,900;1,700;1,800;1,900&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <style>
+        /* =========================================
+           01 — GLOBAL DESIGN SYSTEM
+        ========================================= */
+
+        :root {
+            --black: #000000;
+            --white: #ffffff;
+            --purple: #6838f5;
+            --yellow: #f5ff00;
+            --muted: #a0a0a0;
+            --surface: #111111;
+            --border: #262626;
+            --display: "Barlow Condensed", Impact, sans-serif;
+            --body: "Inter", Arial, sans-serif;
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 80px;
+        }
+
+        body {
+            background: var(--black);
+            color: var(--white);
+            font-family: var(--body);
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+
+        body.menu-open {
+            overflow: hidden;
+        }
+
+        ::selection {
+            background: var(--yellow);
+            color: var(--black);
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        button,
+        input {
+            font: inherit;
+        }
+
+        button {
+            cursor: pointer;
+        }
+
+        button,
+        a {
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        button:focus-visible,
+        a:focus-visible {
+            outline: 3px solid var(--yellow);
+            outline-offset: 5px;
+        }
+
+        img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .container {
+            width: min(92%, 1600px);
+            margin-inline: auto;
+        }
+
+        .eyebrow {
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--muted);
+        }
+
+        .section-title {
+            font-family: var(--display);
+            font-size: clamp(48px, 6vw, 100px);
+            font-weight: 900;
+            line-height: 0.83;
+            letter-spacing: -0.025em;
+            text-transform: uppercase;
+            text-align: center;
+        }
+
+        .section-title em {
+            font-weight: 900;
+            font-style: italic;
+        }
+
+        .section-description {
+            max-width: 540px;
+            margin: 22px auto 0;
+            padding-inline: 20px;
+            color: #bdbdbd;
+            font-size: 14px;
+            line-height: 1.65;
+            text-align: center;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            padding: 15px 23px;
+            min-height: 48px;
+            border: 1px solid transparent;
+            border-radius: 5px;
+            font-size: 13px;
+            font-weight: 800;
+            white-space: nowrap;
+            transition: background .25s, color .25s, transform .25s;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+        }
+
+        .btn-yellow {
+            background: var(--yellow);
+            color: #000;
+        }
+
+        .btn-yellow:hover {
+            background: #fff;
+        }
+
+        .btn-white {
+            background: #fff;
+            color: #000;
+        }
+
+        .btn-white:hover {
+            background: var(--yellow);
+        }
+
+        .btn-black {
+            background: #000;
+            color: #fff;
+        }
+
+        .btn-black:hover {
+            background: #fff;
+            color: #000;
+        }
+
+        .arrow {
+            display: inline-block;
+            font-size: 17px;
+            transition: transform .25s;
+        }
+
+        a:hover .arrow {
+            transform: translate(3px, -3px);
+        }
+
+        /* =========================================
+           02 — HEADER
+        ========================================= */
+
+        .header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(0, 0, 0, .96);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid #191919;
+        }
+
+        .navbar {
+            width: 100%;
+            min-height: 64px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+            padding: 10px 24px;
+        }
+
+        .nav-left {
+            display: flex;
+            align-items: center;
+            gap: 38px;
+        }
+
+        .brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            flex-shrink: 0;
+        }
+
+        .brand-mark {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 34px;
+            height: 36px;
+            font-family: var(--display);
+            font-weight: 900;
+            font-size: 34px;
+            font-style: italic;
+            letter-spacing: -5px;
+            padding-right: 4px;
+        }
+
+        .brand-name {
+            font-size: 14px;
+            font-weight: 800;
+            letter-spacing: -.6px;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 27px;
+        }
+
+        .nav-links a {
+            font-size: 12px;
+            font-weight: 600;
+            color: #d3d3d3;
+            transition: color .2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--yellow);
+        }
+
+        .nav-actions {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .nav-actions .btn {
+            min-height: 36px;
+            padding: 9px 16px;
+            font-size: 11px;
+        }
+
+        .menu-toggle {
+            display: none;
+            width: 40px;
+            height: 40px;
+            border: 1px solid #333;
+            border-radius: 5px;
+            background: #151515;
+            color: #fff;
+            font-size: 22px;
+        }
+
+        .mobile-menu {
+            display: none;
+        }
+
+        .announcement {
+            background: var(--purple);
+            color: #fff;
+            padding: 11px 20px;
+            text-align: center;
+            font-size: 11px;
+            font-weight: 500;
+        }
+
+        .announcement a {
+            text-decoration: underline;
+            text-underline-offset: 3px;
+            margin-left: 8px;
+            font-weight: 700;
+        }
+
+        /* =========================================
+           03 — CINEMATIC HERO
+        ========================================= */
+
+        .hero {
+            position: relative;
+            padding: 30px 5% 0;
+        }
+
+        .hero-stage {
+            position: relative;
+            isolation: isolate;
+            height: clamp(480px, 47vw, 760px);
+            overflow: hidden;
+            border-radius: 7px;
+            background: #073350;
+        }
+
+        .hero-slide {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity .8s ease, visibility .8s;
+            overflow: hidden;
+        }
+
+        .hero-slide.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .hero-slide img {
+            position: absolute;
+            inset: 0;
+            object-position: center 40%;
+            transform: scale(1.07);
+            transition: transform 8s cubic-bezier(.15,.55,.25,1);
+        }
+
+        .hero-slide.active img {
+            transform: scale(1);
+        }
+
+        .hero-slide::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+            background:
+                linear-gradient(90deg, rgba(0,0,0,.73), transparent 85%),
+                linear-gradient(0deg, rgba(0,0,0,.58), transparent 70%);
+        }
+
+        .hero-slide::after {
+            content: "";
+            position: absolute;
+            z-index: 0;
+            inset: 0;
+            background: #005ca0;
+            opacity: .25;
+            mix-blend-mode: color;
+        }
+
+        .hero-slide:nth-child(2)::after {
+            background: #7335d9;
+        }
+
+        .hero-slide:nth-child(3)::after {
+            background: #ff3656;
+        }
+
+        .hero-content {
+            position: absolute;
+            z-index: 2;
+            bottom: 8%;
+            left: 4%;
+            width: min(640px, 88%);
+            transform: translateY(20px);
+            opacity: 0;
+            transition: opacity .6s .15s, transform .6s .15s;
+        }
+
+        .hero-slide.active .hero-content {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .hero-kicker {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            margin-bottom: 17px;
+            font-size: 10px;
+            text-transform: uppercase;
+            font-weight: 700;
+            letter-spacing: 2px;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--yellow);
+            box-shadow: 0 0 16px var(--yellow);
+        }
+
+        .hero-title {
+            font-family: var(--display);
+            font-size: clamp(54px, 6vw, 110px);
+            font-weight: 900;
+            text-transform: uppercase;
+            line-height: .83;
+            letter-spacing: -.03em;
+            text-shadow: 0 4px 20px rgba(0,0,0,.15);
+        }
+
+        .hero-title em {
+            font-style: italic;
+            font-weight: 900;
+        }
+
+        .hero-content p {
+            max-width: 420px;
+            margin: 19px 0 24px;
+            color: #ededed;
+            line-height: 1.5;
+            font-size: 14px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 9px;
+            flex-wrap: wrap;
+        }
+
+        .hero-index {
+            position: absolute;
+            top: 25px;
+            right: 26px;
+            z-index: 3;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            color: rgba(255,255,255,.85);
+        }
+
+        .hero-counter {
+            position: absolute;
+            bottom: 25px;
+            right: 26px;
+            z-index: 3;
+            display: flex;
+            gap: 5px;
+        }
+
+        .hero-dot {
+            width: 19px;
+            height: 18px;
+            border: 0;
+            background: transparent;
+            position: relative;
+        }
+
+        .hero-dot::before {
+            content: "";
+            position: absolute;
+            left: 4px;
+            right: 4px;
+            top: 7px;
+            height: 4px;
+            border-radius: 10px;
+            background: rgba(255,255,255,.4);
+        }
+
+        .hero-dot.active::before {
+            background: #fff;
+        }
+
+        .slider-arrow {
+            width: 40px;
+            height: 40px;
+            border-radius: 7px;
+            background: #252525;
+            color: #fff;
+            border: 1px solid #303030;
+            display: grid;
+            place-items: center;
+            font-size: 23px;
+            transition: color .2s, background .2s;
+        }
+
+        .slider-arrow:hover {
+            color: #000;
+            background: var(--yellow);
+        }
+
+        .hero-arrow {
+            position: absolute;
+            top: 50%;
+            z-index: 5;
+            transform: translateY(-50%);
+        }
+
+        .hero-prev {
+            left: 10px;
+        }
+
+        .hero-next {
+            right: 10px;
+        }
+
+        /* =========================================
+           04 — TECHNOLOGY MARQUEE
+        ========================================= */
+
+        .tech-section {
+            padding: 105px 0 80px;
+            overflow: hidden;
+        }
+
+        .tech-section .eyebrow {
+            text-align: center;
+            margin-bottom: 31px;
+        }
+
+        .marquee {
+            overflow: hidden;
+            mask-image: linear-gradient(
+                90deg,
+                transparent,
+                #000 8%,
+                #000 92%,
+                transparent
+            );
+        }
+
+        .marquee-track {
+            display: flex;
+            width: max-content;
+            animation: marquee 28s linear infinite;
+        }
+
+        .marquee:hover .marquee-track {
+            animation-play-state: paused;
+        }
+
+        .marquee-group {
+            display: flex;
+            align-items: center;
+            gap: 100px;
+            padding-right: 100px;
+        }
+
+        .tech-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #fff;
+            font-size: clamp(25px, 3vw, 43px);
+            font-weight: 800;
+            letter-spacing: -2px;
+            white-space: nowrap;
+        }
+
+        .tech-logo.serif {
+            font-family: Georgia, serif;
+            font-weight: 400;
+        }
+
+        .tech-logo.mono {
+            font-family: monospace;
+        }
+
+        .tech-symbol {
+            font-size: 38px;
+            line-height: 1;
+        }
+
+        @keyframes marquee {
+            to {
+                transform: translateX(-50%);
+            }
+        }
+
+        /* =========================================
+           05 — FULL-BLEED MANIFESTO
+        ========================================= */
+
+        .manifesto {
+            position: relative;
+            width: 100%;
+            min-height: 520px;
+            height: 57vw;
+            max-height: 850px;
+            isolation: isolate;
+            overflow: hidden;
+            background: #143b40;
+            border-radius: 0 0 35px 0;
+        }
+
+        .manifesto img {
+            position: absolute;
+            inset: 0;
+            object-position: center 50%;
+            filter: saturate(.75) brightness(.85);
+        }
+
+        .manifesto::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background:
+                linear-gradient(0deg, rgba(0,0,0,.35), transparent),
+                linear-gradient(90deg, rgba(0,82,90,.3), transparent);
+            z-index: 1;
+        }
+
+        .manifesto-content {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            padding: 35px;
+            z-index: 2;
+            text-align: center;
+        }
+
+        .manifesto-content .section-title {
+            font-size: clamp(52px, 7.8vw, 130px);
+            text-shadow: 0 5px 35px rgba(0,0,0,.35);
+        }
+
+        .manifesto-caption {
+            position: absolute;
+            left: 35px;
+            bottom: 30px;
+            z-index: 2;
+            font-size: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .hotspot {
+            position: absolute;
+            width: 33px;
+            height: 33px;
+            z-index: 3;
+            border: 1px solid #fff;
+            background: rgba(255,255,255,.2);
+            backdrop-filter: blur(5px);
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            color: #fff;
+            font-size: 15px;
+            font-weight: 700;
+        }
+
+        .hotspot::after {
+            content: "";
+            position: absolute;
+            inset: -7px;
+            border: 1px solid rgba(255,255,255,.55);
+            border-radius: 50%;
+            animation: pulse 2.5s infinite;
+        }
+
+        .hotspot.one {
+            top: 20%;
+            left: 31%;
+        }
+
+        .hotspot.two {
+            top: 31%;
+            right: 20%;
+        }
+
+        .hotspot.three {
+            bottom: 24%;
+            left: 21%;
+        }
+
+        .hotspot span {
+            pointer-events: none;
+            position: absolute;
+            bottom: 45px;
+            left: 50%;
+            transform: translateX(-50%) translateY(5px);
+            opacity: 0;
+            min-width: 140px;
+            padding: 12px 14px;
+            border-radius: 5px;
+            background: rgba(0,0,0,.9);
+            font-size: 11px;
+            transition: .2s;
+        }
+
+        .hotspot:hover span,
+        .hotspot:focus-visible span,
+        .hotspot.is-open span {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+                opacity: .7;
+            }
+
+            50% {
+                transform: scale(1.3);
+                opacity: 0;
+            }
+        }
+
+        /* =========================================
+           06 — GALLERY / PROJECT CAROUSELS
+        ========================================= */
+
+        .gallery-section {
+            padding: 85px 0 15px;
+        }
+
+        .gallery-heading {
+            padding: 0 20px 30px;
+        }
+
+        .carousel {
+            position: relative;
+        }
+
+        .carousel-viewport {
+            display: flex;
+            gap: 20px;
+            overflow-x: auto;
+            scrollbar-width: none;
+            scroll-snap-type: x mandatory;
+            scroll-padding-inline: 16.5vw;
+            overscroll-behavior-x: contain;
+            padding-inline: 16.5vw;
+        }
+
+        .carousel-viewport::-webkit-scrollbar {
+            display: none;
+        }
+
+        .gallery-card {
+            position: relative;
+            flex: 0 0 67vw;
+            min-width: 0;
+            scroll-snap-align: center;
+        }
+
+        .gallery-art {
+            position: relative;
+            aspect-ratio: 1.76;
+            isolation: isolate;
+            overflow: hidden;
+            border-radius: 4px;
+            background: #181818;
+        }
+
+        .gallery-art > img {
+            position: absolute;
+            inset: 0;
+            z-index: -1;
+            transition: transform 1s cubic-bezier(.15,.7,.25,1);
+        }
+
+        .gallery-art:hover > img {
+            transform: scale(1.045);
+        }
+
+        .gallery-caption {
+            text-align: center;
+            padding: 15px 20px 0;
+            font-size: 12px;
+            color: #ddd;
+        }
+
+        .gallery-label {
+            position: absolute;
+            z-index: 3;
+            top: 20px;
+            left: 20px;
+            background: rgba(0,0,0,.7);
+            backdrop-filter: blur(10px);
+            padding: 8px 12px;
+            font-size: 9px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-radius: 4px;
+        }
+
+        .carousel-controls {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            align-items: center;
+            width: 67%;
+            margin: 10px auto 0;
+        }
+
+        .carousel-buttons {
+            display: flex;
+            gap: 8px;
+        }
+
+        .carousel-buttons .slider-arrow {
+            width: 36px;
+            height: 36px;
+            font-size: 20px;
+        }
+
+        .carousel-dots {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+        }
+
+        .carousel-dot {
+            width: 20px;
+            height: 22px;
+            border: none;
+            background: transparent;
+            position: relative;
+        }
+
+        .carousel-dot::before {
+            content: "";
+            position: absolute;
+            width: 6px;
+            height: 6px;
+            left: 7px;
+            top: 8px;
+            border-radius: 50%;
+            background: #4b4b4b;
+            transition: background .2s, transform .2s;
+        }
+
+        .carousel-dot.active::before {
+            background: #fff;
+            transform: scale(1.3);
+        }
+
+        .gallery-number {
+            text-align: right;
+            font-size: 10px;
+            color: #777;
+            font-weight: 600;
+            letter-spacing: 2px;
+        }
+
+        /* =========================================
+           07 — EDITORIAL GALLERY ART
+        ========================================= */
+
+        .art-space {
+            background: linear-gradient(
+                155deg,
+                #070e30,
+                #234995,
+                #9d76ba
+            );
+        }
+
+        .art-space img {
+            opacity: .75;
+        }
+
+        .art-editorial {
+            background: #dedede;
+        }
+
+        .art-editorial img {
+            filter: grayscale(1);
+            object-position: center 40%;
+        }
+
+        .art-editorial::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: -1;
+            background: linear-gradient(
+                90deg,
+                rgba(0,0,0,.45),
+                transparent
+            );
+        }
+
+        .editorial-text {
+            position: absolute;
+            left: 6%;
+            bottom: 9%;
+            max-width: 90%;
+            font-family: var(--display);
+            font-size: clamp(40px, 7vw, 120px);
+            font-weight: 900;
+            font-style: italic;
+            line-height: .85;
+            text-transform: uppercase;
+            letter-spacing: -.03em;
+        }
+
+        .editorial-text small {
+            display: block;
+            margin-bottom: 15px;
+            font-family: var(--body);
+            font-size: 10px;
+            font-weight: 700;
+            font-style: normal;
+            letter-spacing: 3px;
+        }
+
+        .art-blue {
+            background: #075379;
+        }
+
+        .art-blue img {
+            opacity: .8;
+        }
+
+        /* =========================================
+           08 — PRODUCT DESIGN MOCKUPS
+        ========================================= */
+
+        .art-red {
+            display: grid;
+            place-items: center;
+            background:
+                radial-gradient(circle at 20% 20%, #ff7797, transparent 35%),
+                #ff124e;
+        }
+
+        .art-cream {
+            display: grid;
+            place-items: center;
+            background: #f0ede6;
+            color: #f13225;
+        }
+
+        .art-cobalt {
+            display: grid;
+            place-items: center;
+            background: #124de8;
+        }
+
+        .abstract-type {
+            position: relative;
+            z-index: 1;
+            font-family: var(--display);
+            font-size: clamp(65px, 18vw, 290px);
+            font-weight: 900;
+            font-style: italic;
+            letter-spacing: -.08em;
+            line-height: .7;
+            transform: rotate(-9deg);
+        }
+
+        .art-cream .abstract-type {
+            text-shadow: 7px 7px #f0ede6, 9px 9px #f13225;
+        }
+
+        .art-cobalt .abstract-type {
+            color: #fff;
+            text-shadow:
+                5px 5px #000,
+                9px 9px #a6ddff;
+        }
+
+        .art-orbit {
+            position: absolute;
+            width: 65%;
+            aspect-ratio: 1;
+            border: 1px solid currentColor;
+            border-radius: 50%;
+            opacity: .5;
+        }
+
+        .art-orbit.second {
+            transform: rotate(45deg) scaleX(.6);
+        }
+
+        .art-orbit.third {
+            transform: rotate(-45deg) scaleX(.6);
+        }
+
+        .code-window {
+            position: relative;
+            width: 78%;
+            aspect-ratio: 1.9;
+            border-radius: 10px;
+            border: 1px solid #414141;
+            background: #111115;
+            box-shadow: 0 35px 80px rgba(0,0,0,.35);
+            overflow: hidden;
+            transform: rotate(-3deg);
+            transition: transform .5s ease;
+            color: #fff;
+        }
+
+        .gallery-art:hover .code-window {
+            transform: rotate(0) scale(1.025);
+        }
+
+        .window-top {
+            height: 12%;
+            min-height: 22px;
+            padding: 0 3%;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            background: #1b1b20;
+            border-bottom: 1px solid #29292e;
+        }
+
+        .window-top i {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #ff5f57;
+        }
+
+        .window-top i:nth-child(2) {
+            background: #febc2e;
+        }
+
+        .window-top i:nth-child(3) {
+            background: #28c840;
+        }
+
+        .window-title {
+            flex: 1;
+            text-align: center;
+            color: #aaa;
+            font-family: monospace;
+            font-size: clamp(6px, 1vw, 12px);
+        }
+
+        .window-body {
+            display: grid;
+            grid-template-columns: 24% 76%;
+            height: 88%;
+        }
+
+        .code-sidebar {
+            background: #18181c;
+            border-right: 1px solid #28282d;
+            padding: 12% 9%;
+            font-family: monospace;
+            font-size: clamp(5px, .9vw, 12px);
+            line-height: 2.4;
+            color: #93939e;
+        }
+
+        .code-sidebar strong {
+            color: #fff;
+            font-size: .85em;
+            letter-spacing: 1px;
+        }
+
+        .code-sidebar .active-file {
+            color: #b7a0ff;
+        }
+
+        .code-editor {
+            min-width: 0;
+            padding: 6% 5%;
+            font-family: monospace;
+            font-size: clamp(7px, 1.15vw, 17px);
+            line-height: 1.85;
+            color: #ddd;
+        }
+
+        .code-purple {
+            color: #c89dff;
+        }
+
+        .code-green {
+            color: #9bdf94;
+        }
+
+        .code-blue {
+            color: #80c7ff;
+        }
+
+        .code-orange {
+            color: #ffa780;
+        }
+
+        .code-muted {
+            color: #737384;
+        }
+
+        .editor-logo {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-bottom: 5%;
+            font-weight: 800;
+            color: #fff;
+        }
+
+        .editor-logo span {
+            color: #b99aff;
+        }
+
+        /* =========================================
+           09 — PROJECT POSTERS
+        ========================================= */
+
+        .art-billboard {
+            background: #1b2834;
+        }
+
+        .art-billboard > img {
+            filter: brightness(.62);
+            object-position: center;
+        }
+
+        .poster {
+            position: absolute;
+            top: 8%;
+            bottom: 8%;
+            left: 50%;
+            width: 32%;
+            transform: translateX(-50%);
+            padding: 3%;
+            background: var(--yellow);
+            color: #6e32ee;
+            border: 5px solid #333;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: 0 20px 45px rgba(0,0,0,.45);
+            overflow: hidden;
+        }
+
+        .poster-top {
+            display: flex;
+            justify-content: space-between;
+            gap: 4px;
+            font-size: clamp(5px, .65vw, 11px);
+            font-weight: 800;
+            text-transform: uppercase;
+        }
+
+        .poster h3 {
+            font-family: var(--display);
+            font-size: clamp(25px, 6vw, 100px);
+            font-weight: 900;
+            font-style: italic;
+            line-height: .75;
+            letter-spacing: -.03em;
+        }
+
+        .poster-art {
+            position: relative;
+            height: 44%;
+            display: grid;
+            place-items: center;
+        }
+
+        .poster-circle {
+            position: absolute;
+            width: 85%;
+            aspect-ratio: 1;
+            border: 2px solid #6e32ee;
+            border-radius: 50%;
+        }
+
+        .poster-circle:nth-child(2) {
+            transform: scale(.8);
+        }
+
+        .poster-circle:nth-child(3) {
+            transform: scale(.6);
+        }
+
+        .poster-art strong {
+            font-family: var(--display);
+            font-size: clamp(35px, 9vw, 140px);
+            font-style: italic;
+            font-weight: 900;
+            z-index: 1;
+            transform: rotate(-12deg);
+        }
+
+        .poster-bottom {
+            font-size: clamp(6px, .8vw, 12px);
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .art-document {
+            background: linear-gradient(135deg, #bb87e8, #4d239f);
+            display: grid;
+            place-items: center;
+        }
+
+        .document-stack {
+            position: relative;
+            width: 43%;
+            aspect-ratio: .8;
+            transform: rotate(-12deg);
+        }
+
+        .paper {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            background: #f9f7f1;
+            color: #171717;
+            padding: 12%;
+            border-radius: 5px;
+            box-shadow: 0 20px 45px #0004;
+        }
+
+        .paper.back {
+            transform: translate(15%, -6%) rotate(18deg);
+            background: #d7c5ff;
+        }
+
+        .paper h3 {
+            font-family: var(--display);
+            font-weight: 900;
+            font-size: clamp(22px, 4.8vw, 75px);
+            line-height: .8;
+        }
+
+        .paper small {
+            font-size: clamp(5px, .8vw, 12px);
+            font-weight: 700;
+            margin: 12% 0;
+        }
+
+        .paper-line {
+            height: 2px;
+            background: #bdbdbd;
+            margin-bottom: 7%;
+        }
+
+        .paper-line.short {
+            width: 60%;
+        }
+
+        .paper-footer {
+            margin-top: auto;
+            font-size: clamp(7px, 1vw, 13px);
+            font-weight: 900;
+            color: var(--purple);
+        }
+
+        .art-utility {
+            background: #e8e5df;
+            display: grid;
+            place-items: center;
+        }
+
+        .utility-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 13px;
+            width: 60%;
+            transform: rotate(-8deg);
+        }
+
+        .utility-tile {
+            aspect-ratio: 1.5;
+            border-radius: 15px;
+            padding: 13%;
+            display: flex;
+            justify-content: space-between;
+            flex-direction: column;
+            color: #111;
+            background: #d1c1ff;
+            box-shadow: 7px 10px 0 #0002;
+        }
+
+        .utility-tile:nth-child(2) {
+            background: #b6eeb0;
+        }
+
+        .utility-tile:nth-child(3) {
+            background: #ffd29a;
+        }
+
+        .utility-tile:nth-child(4) {
+            background: #9ad7ff;
+        }
+
+        .utility-tile b {
+            font-size: clamp(18px, 4vw, 60px);
+            line-height: 1;
+        }
+
+        .utility-tile small {
+            font-size: clamp(7px, 1.2vw, 15px);
+            font-weight: 800;
+        }
+
+        /* =========================================
+           10 — CREATIVE COLLAGE
+        ========================================= */
+
+        .creative-section {
+            padding: 110px 0 60px;
+        }
+
+        .style-swatches {
+            display: flex;
+            justify-content: center;
+            gap: 7px;
+            margin: 24px 0 36px;
+        }
+
+        .style-swatch {
+            width: 72px;
+            height: 52px;
+            background: #5f346e;
+            border: 2px solid transparent;
+            border-radius: 4px;
+            overflow: hidden;
+            transition: transform .2s, border-color .2s;
+        }
+
+        .style-swatch:hover {
+            transform: translateY(-4px);
+        }
+
+        .style-swatch.active {
+            border-color: #fff;
+        }
+
+        .style-swatch:nth-child(1) img {
+            filter: hue-rotate(20deg);
+        }
+
+        .style-swatch:nth-child(2) img {
+            filter: sepia(.7);
+        }
+
+        .style-swatch:nth-child(3) img {
+            filter: hue-rotate(150deg);
+        }
+
+        .collage {
+            --tint: #dc168b;
+            --hue: 0deg;
+            display: grid;
+            grid-template-columns: repeat(7, minmax(0, 1fr));
+            gap: 8px;
+            align-items: center;
+            padding: 0 5px;
+            overflow: hidden;
+            transition: background .4s;
+        }
+
+        .collage-column {
+            display: grid;
+            gap: 8px;
+        }
+
+        .collage-column:nth-child(2n) {
+            transform: translateY(-20px);
+        }
+
+        .collage-column:nth-child(3n) {
+            transform: translateY(15px);
+        }
+
+        .collage-item {
+            position: relative;
+            overflow: hidden;
+            background: #26101f;
+            border-radius: 2px;
+            aspect-ratio: 1.08;
+            isolation: isolate;
+        }
+
+        .collage-item.tall {
+            aspect-ratio: .7;
+        }
+
+        .collage-item.short {
+            aspect-ratio: 1.7;
+        }
+
+        .collage-item img {
+            filter: grayscale(1) contrast(1.15) brightness(.85);
+            transition: transform .6s, filter .5s;
+        }
+
+        .collage-item::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: var(--tint);
+            mix-blend-mode: color;
+            opacity: .8;
+            pointer-events: none;
+            transition: background .5s;
+        }
+
+        .collage-item:hover img {
+            transform: scale(1.1);
+            filter: grayscale(.3);
+        }
+
+        .collage-word {
+            display: grid;
+            place-items: center;
+            background: #251222;
+            color: #fff;
+            font-family: var(--display);
+            font-size: clamp(12px, 2.5vw, 40px);
+            font-style: italic;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: -1px;
+        }
+
+        .collage-word::after {
+            opacity: .25;
+        }
+
+        /* =========================================
+           11 — DEVELOPMENT PHILOSOPHY
+        ========================================= */
+
+        .principles {
+            padding: 55px 0 100px;
+            overflow: hidden;
+        }
+
+        .principle-brands {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 55px;
+            margin-bottom: 65px;
+        }
+
+        .principle-brands span {
+            font-size: clamp(22px, 3vw, 40px);
+            font-weight: 900;
+            line-height: .85;
+            letter-spacing: -2px;
+            text-align: center;
+        }
+
+        .principle-brands span:nth-child(2) {
+            font-family: Georgia, serif;
+            font-weight: 400;
+            letter-spacing: -1px;
+        }
+
+        .principle-brands span:nth-child(3) {
+            font-family: var(--display);
+            text-transform: uppercase;
+            font-weight: 900;
+        }
+
+        .principle-track {
+            display: flex;
+            gap: 12px;
+            overflow-x: auto;
+            scrollbar-width: none;
+            padding: 0 max(4vw, 20px) 12px;
+            scroll-snap-type: x mandatory;
+        }
+
+        .principle-track::-webkit-scrollbar {
+            display: none;
+        }
+
+        .principle-card {
+            display: flex;
+            justify-content: space-between;
+            flex-direction: column;
+            flex: 1 0 22%;
+            min-width: 240px;
+            min-height: 175px;
+            padding: 22px;
+            border-radius: 2px;
+            background: #dedbd7;
+            color: #111;
+            scroll-snap-align: center;
+            transition: background .25s;
+        }
+
+        .principle-card:hover {
+            background: var(--yellow);
+        }
+
+        .principle-card p {
+            font-size: 12px;
+            line-height: 1.65;
+        }
+
+        .principle-card h3 {
+            font-family: var(--display);
+            font-weight: 900;
+            font-size: 25px;
+            letter-spacing: -.5px;
+        }
+
+        .principle-card small {
+            font-size: 9px;
+            font-weight: 600;
+            color: #555;
+        }
+
+        /* =========================================
+           12 — PURPLE CALL TO ACTION
+        ========================================= */
+
+        .studio {
+            position: relative;
+            isolation: isolate;
+            background: var(--purple);
+            padding: 65px 0 85px;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .studio .section-title {
+            font-size: clamp(54px, 7vw, 115px);
+        }
+
+        .studio .section-description {
+            color: #e0d8ff;
+            margin-bottom: 26px;
+        }
+
+        .studio-stage {
+            position: relative;
+            width: min(67%, 1100px);
+            aspect-ratio: 1.75;
+            margin: 40px auto 0;
+            display: grid;
+            place-items: center;
+            background:
+                radial-gradient(
+                    ellipse at center,
+                    rgba(255,255,255,.09),
+                    transparent 60%
+                ),
+                #6536ed;
+            border: 1px solid rgba(255,255,255,.06);
+            border-radius: 5px;
+            box-shadow: 0 20px 45px rgba(31,4,105,.28);
+            overflow: hidden;
+        }
+
+        .studio-grid {
+            position: absolute;
+            inset: 0;
+            opacity: .1;
+            background-image:
+                linear-gradient(#fff 1px, transparent 1px),
+                linear-gradient(90deg, #fff 1px, transparent 1px);
+            background-size: 50px 50px;
+            mask-image: radial-gradient(#000, transparent 75%);
+        }
+
+        .studio-art {
+            position: relative;
+            width: 65%;
+            height: 75%;
+            display: grid;
+            place-items: center;
+        }
+
+        .studio-orbit {
+            position: absolute;
+            width: 80%;
+            aspect-ratio: 1;
+            border-radius: 50%;
+            border: 1px solid rgba(255,255,255,.22);
+            transform: scaleY(.46) rotate(-15deg);
+        }
+
+        .studio-orbit:nth-child(2) {
+            transform: scaleY(.46) rotate(35deg);
+        }
+
+        .studio-orbit:nth-child(3) {
+            transform: scaleY(.46) rotate(85deg);
+        }
+
+        .studio-emblem {
+            position: relative;
+            z-index: 2;
+            background: var(--yellow);
+            color: #000;
+            padding: 13px 26px 20px;
+            border: 2px solid #000;
+            border-radius: 20px 8px 24px 12px;
+            transform: rotate(-9deg);
+            box-shadow:
+                6px 6px 0 #000,
+                12px 12px 0 #ff4a84;
+            animation: floating 5s ease-in-out infinite;
+        }
+
+        .studio-emblem strong {
+            display: block;
+            font-family: var(--display);
+            font-size: clamp(35px, 8vw, 135px);
+            font-weight: 900;
+            font-style: italic;
+            line-height: .85;
+            letter-spacing: -.08em;
+        }
+
+        .studio-emblem small {
+            font-size: clamp(5px, .8vw, 11px);
+            font-weight: 800;
+            letter-spacing: 2px;
+        }
+
+        .floating-star {
+            position: absolute;
+            color: var(--yellow);
+            font-size: clamp(20px, 4vw, 65px);
+            animation: floating 4s ease-in-out infinite;
+        }
+
+        .floating-star.one {
+            right: 12%;
+            top: 16%;
+        }
+
+        .floating-star.two {
+            bottom: 18%;
+            left: 10%;
+            animation-delay: -2s;
+        }
+
+        .studio-meta {
+            position: absolute;
+            left: 20px;
+            right: 20px;
+            bottom: 17px;
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            color: #c3afff;
+            font-size: 9px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        @keyframes floating {
+            0%, 100% {
+                translate: 0 0;
+            }
+
+            50% {
+                translate: 0 -15px;
+            }
+        }
+
+        /* =========================================
+           13 — FOOTER
+        ========================================= */
+
+        .footer {
+            padding: 65px 3% 0;
+            overflow: hidden;
+            background: #000;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.35fr 1fr 1fr 1fr;
+            gap: 45px;
+            margin-bottom: 70px;
+        }
+
+        .footer-column h3 {
+            margin-bottom: 17px;
+            font-size: 11px;
+            font-weight: 500;
+            color: #777;
+        }
+
+        .footer-column a {
+            display: block;
+            width: fit-content;
+            margin: 0 0 9px;
+            font-size: 12px;
+            font-weight: 500;
+            color: #e4e4e4;
+            transition: color .2s;
+        }
+
+        .footer-column a:hover {
+            color: var(--yellow);
+        }
+
+        .footer-column p {
+            max-width: 255px;
+            margin-top: 22px;
+            color: #939393;
+            font-size: 11px;
+            line-height: 1.7;
+        }
+
+        .footer-column .subheading {
+            margin-top: 33px;
+        }
+
+        .footer-badge {
+            margin-top: 24px !important;
+            border: 1px solid #444;
+            padding: 12px 15px;
+            border-radius: 5px;
+            min-width: 165px;
+        }
+
+        .footer-badge small {
+            display: block;
+            color: #aaa;
+            font-size: 8px;
+            margin-bottom: 4px;
+            text-transform: uppercase;
+        }
+
+        .footer-badge b {
+            font-size: 15px;
+        }
+
+        .footer-bottom {
+            display: flex;
+            justify-content: space-between;
+            gap: 25px;
+            padding: 20px 0;
+            border-top: 1px solid #222;
+            font-size: 10px;
+            color: #777;
+        }
+
+        .footer-bottom button {
+            background: none;
+            border: 0;
+            color: #aaa;
+            font-size: 10px;
+        }
+
+        .giant-wordmark {
+            display: block;
+            margin: 15px auto -1vw;
+            white-space: nowrap;
+            width: 100%;
+            overflow: hidden;
+        }
+
+        .giant-wordmark svg {
+            display: block;
+            width: 100%;
+            height: auto;
+            overflow: visible;
+        }
+
+        /* =========================================
+           14 — PAGE ANIMATIONS
+        ========================================= */
+
+        .js-ready .reveal {
+            opacity: 0;
+            transform: translateY(32px);
+            transition:
+                opacity .8s ease,
+                transform .8s cubic-bezier(.2,.7,.3,1);
+        }
+
+        .js-ready .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--yellow);
+            z-index: 150;
+            pointer-events: none;
+        }
+
+        /* =========================================
+           15 — RESPONSIVE DESIGN
+        ========================================= */
+
+        @media (max-width: 1100px) {
+
+            .nav-left {
+                gap: 22px;
+            }
+
+            .nav-links {
+                gap: 16px;
+            }
+
+            .nav-links a {
+                font-size: 11px;
+            }
+
+            .hero-stage {
+                height: 57vw;
+                min-height: 490px;
+            }
+
+            .marquee-group {
+                gap: 65px;
+                padding-right: 65px;
+            }
+
+            .footer-grid {
+                gap: 25px;
+            }
+
+        }
+
+        @media (max-width: 850px) {
+
+            .navbar {
+                padding: 10px 18px;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .nav-actions .github-nav {
+                display: none;
+            }
+
+            .menu-toggle {
+                display: grid;
+                place-items: center;
+            }
+
+            .mobile-menu {
+                position: fixed;
+                top: 64px;
+                left: 0;
+                right: 0;
+                height: calc(100dvh - 64px);
+                background: #000;
+                padding: 40px 25px;
+                overflow-y: auto;
+                z-index: 110;
+            }
+
+            .mobile-menu.open {
+                display: flex;
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            .mobile-menu a:not(.btn) {
+                font-family: var(--display);
+                font-size: 48px;
+                font-weight: 900;
+                text-transform: uppercase;
+                line-height: .95;
+            }
+
+            .mobile-menu .btn {
+                margin-top: 15px;
+                width: fit-content;
+            }
+
+            .hero {
+                padding: 16px 5% 0;
+            }
+
+            .hero-stage {
+                height: 70vw;
+                min-height: 520px;
+            }
+
+            .hero-arrow {
+                width: 30px;
+                height: 34px;
+            }
+
+            .hero-prev {
+                left: 3px;
+            }
+
+            .hero-next {
+                right: 3px;
+            }
+
+            .tech-section {
+                padding: 75px 0 60px;
+            }
+
+            .manifesto {
+                min-height: 450px;
+            }
+
+            .gallery-section {
+                padding-top: 65px;
+            }
+
+            .gallery-card {
+                flex-basis: 76vw;
+            }
+
+            .carousel-viewport {
+                gap: 12px;
+                padding-inline: 12vw;
+                scroll-padding-inline: 12vw;
+            }
+
+            .carousel-controls {
+                width: 76%;
+            }
+
+            .creative-section {
+                padding-top: 80px;
+            }
+
+            .collage {
+                gap: 5px;
+            }
+
+            .collage-column {
+                gap: 5px;
+            }
+
+            .studio-stage {
+                width: 86%;
+            }
+
+            .footer-grid {
+                grid-template-columns: repeat(2, 1fr);
+                row-gap: 40px;
+            }
+
+        }
+
+        @media (max-width: 520px) {
+
+            .brand-name {
+                font-size: 12px;
+            }
+
+            .brand-mark {
+                font-size: 30px;
+            }
+
+            .nav-actions .btn {
+                padding: 9px 12px;
+                font-size: 10px;
+            }
+
+            .navbar {
+                gap: 8px;
+                padding-inline: 12px;
+            }
+
+            .announcement {
+                padding: 10px 15px;
+                font-size: 9px;
+                line-height: 1.4;
+            }
+
+            .hero-stage {
+                height: 140vw;
+                min-height: 510px;
+                max-height: 680px;
+            }
+
+            .hero-slide img {
+                object-position: 56% center;
+            }
+
+            .hero-slide::before {
+                background: linear-gradient(
+                    0deg,
+                    rgba(0,0,0,.9),
+                    rgba(0,0,0,.15) 75%
+                );
+            }
+
+            .hero-content {
+                left: 6%;
+                bottom: 9%;
+            }
+
+            .hero-title {
+                font-size: clamp(47px, 12.7vw, 66px);
+            }
+
+            .hero-content p {
+                font-size: 12px;
+                margin: 16px 0 19px;
+            }
+
+            .hero-kicker {
+                font-size: 8px;
+                letter-spacing: 1.4px;
+            }
+
+            .hero-buttons .btn {
+                font-size: 11px;
+                min-height: 43px;
+                padding: 11px 15px;
+            }
+
+            .hero-index {
+                top: 18px;
+                right: 15px;
+                font-size: 9px;
+            }
+
+            .hero-counter {
+                bottom: 8px;
+                right: 10px;
+            }
+
+            .section-title {
+                font-size: clamp(40px, 10.5vw, 60px);
+            }
+
+            .section-description {
+                font-size: 12px;
+            }
+
+            .tech-section {
+                padding: 65px 0 50px;
+            }
+
+            .tech-section .eyebrow {
+                font-size: 8px;
+                margin-bottom: 24px;
+                padding-inline: 20px;
+            }
+
+            .marquee-group {
+                gap: 45px;
+                padding-right: 45px;
+            }
+
+            .tech-logo {
+                font-size: 28px;
+            }
+
+            .manifesto {
+                height: 125vw;
+                min-height: 420px;
+                max-height: 580px;
+                border-radius: 0 0 20px 0;
+            }
+
+            .manifesto-content {
+                padding: 15px;
+            }
+
+            .manifesto-content .section-title {
+                font-size: clamp(45px, 11vw, 66px);
+            }
+
+            .manifesto-caption {
+                left: 15px;
+                bottom: 20px;
+                font-size: 8px;
+            }
+
+            .hotspot {
+                width: 23px;
+                height: 23px;
+                font-size: 11px;
+            }
+
+            .gallery-heading {
+                padding-bottom: 23px;
+            }
+
+            .gallery-section {
+                padding-top: 60px;
+            }
+
+            .gallery-card {
+                flex-basis: 85vw;
+            }
+
+            .carousel-viewport {
+                padding-inline: 7.5vw;
+                scroll-padding-inline: 7.5vw;
+                gap: 8px;
+            }
+
+            .gallery-art {
+                aspect-ratio: 1.35;
+            }
+
+            .gallery-caption {
+                font-size: 10px;
+                line-height: 1.5;
+                padding: 12px 10px 0;
+            }
+
+            .carousel-controls {
+                width: 85%;
+            }
+
+            .carousel-buttons .slider-arrow {
+                width: 30px;
+                height: 30px;
+                font-size: 17px;
+            }
+
+            .gallery-label {
+                top: 10px;
+                left: 10px;
+                padding: 6px 8px;
+                font-size: 7px;
+            }
+
+            .editorial-text {
+                font-size: 12vw;
+            }
+
+            .editorial-text small {
+                font-size: 7px;
+                letter-spacing: 1.5px;
+            }
+
+            .code-window {
+                width: 89%;
+            }
+
+            .poster {
+                width: 45%;
+                border-width: 3px;
+            }
+
+            .poster h3 {
+                font-size: 9vw;
+            }
+
+            .poster-art strong {
+                font-size: 14vw;
+            }
+
+            .document-stack {
+                width: 48%;
+            }
+
+            .creative-section {
+                padding: 75px 0 35px;
+            }
+
+            .style-swatch {
+                width: 62px;
+                height: 45px;
+            }
+
+            .collage {
+                grid-template-columns: repeat(5, minmax(0, 1fr));
+                gap: 4px;
+            }
+
+            .collage-column {
+                gap: 4px;
+            }
+
+            .collage-column:nth-child(n+6) {
+                display: none;
+            }
+
+            .collage-word {
+                font-size: 14px;
+            }
+
+            .principles {
+                padding: 45px 0 70px;
+            }
+
+            .principle-brands {
+                gap: 24px;
+                margin-bottom: 35px;
+            }
+
+            .principle-brands span {
+                font-size: 23px;
+            }
+
+            .principle-card {
+                flex-basis: 75%;
+            }
+
+            .studio {
+                padding: 55px 0 55px;
+            }
+
+            .studio .section-title {
+                font-size: 13vw;
+            }
+
+            .studio-stage {
+                width: 90%;
+                aspect-ratio: 1.2;
+                margin-top: 30px;
+            }
+
+            .studio-emblem {
+                padding: 10px 16px 15px;
+            }
+
+            .studio-emblem strong {
+                font-size: 12vw;
+            }
+
+            .studio-meta {
+                left: 10px;
+                right: 10px;
+                font-size: 6px;
+            }
+
+            .footer {
+                padding: 45px 5% 0;
+            }
+
+            .footer-grid {
+                gap: 35px 20px;
+                margin-bottom: 35px;
+            }
+
+            .footer-column a {
+                font-size: 11px;
+            }
+
+            .footer-column p {
+                font-size: 10px;
+            }
+
+            .footer-badge {
+                min-width: 0;
+                padding: 9px 11px;
+            }
+
+            .footer-badge b {
+                font-size: 12px;
+            }
+
+            .footer-bottom {
+                flex-wrap: wrap;
+                gap: 12px;
+                font-size: 9px;
+            }
+
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+
+            *,
+            *::before,
+            *::after {
+                animation-duration: .01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: .01ms !important;
+                scroll-behavior: auto !important;
+            }
+
+            .js-ready .reveal {
+                opacity: 1;
+                transform: none;
+            }
+
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <div class="scroll-progress" id="scrollProgress"></div>
+
+    <!-- =========================================
+         HEADER
+    ========================================== -->
+
+    <header class="header">
+
+        <nav class="navbar" aria-label="Main navigation">
+
+            <div class="nav-left">
+
+                <a href="#home" class="brand" aria-label="Girish Lade home">
+                    <span class="brand-mark">GL.</span>
+                    <span class="brand-name">Girish Lade</span>
+                </a>
+
+                <div class="nav-links">
+                    <a href="#about">About</a>
+                    <a href="#design">Design</a>
+                    <a href="#development">Development</a>
+                    <a href="#projects">Projects</a>
+                    <a href="#creative">Experiments</a>
+                    <a href="#contact">Contact</a>
+                </div>
+
+            </div>
+
+            <div class="nav-actions">
+
+                <a
+                    href="https://github.com/girishlade111"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="btn btn-white github-nav"
+                >
+                    GitHub
+                </a>
+
+                <a href="#contact" class="btn btn-yellow">
+                    Let's Build <span class="arrow">↗</span>
+                </a>
+
+                <button
+                    class="menu-toggle"
+                    id="menuToggle"
+                    aria-label="Open navigation"
+                    aria-controls="mobileMenu"
+                    aria-expanded="false"
+                >
+                    ☰
+                </button>
+
+            </div>
+
+        </nav>
+
+        <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#design">Design</a>
+            <a href="#development">Development</a>
+            <a href="#projects">Projects</a>
+            <a href="#creative">Experiments</a>
+            <a href="#contact">Contact</a>
+
+            <a
+                href="https://github.com/girishlade111"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-yellow"
+            >
+                Explore GitHub ↗
+            </a>
+        </div>
+
+    </header>
+
+    <main id="home">
+
+        <div class="announcement">
+            Explore my independent digital products and developer tools.
+            <a href="https://ladestack.in/" target="_blank" rel="noopener noreferrer">
+                Discover LadeStack ↗
+            </a>
+        </div>
+
+        <!-- =====================================
+             HERO SLIDER
+        ====================================== -->
+
+        <section class="hero" aria-label="Introduction">
+
+            <div class="hero-stage" id="heroStage">
+
+                <article class="hero-slide active">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1531058020387-3be344556be6?auto=format&fit=crop&w=2400&q=85"
+                        alt="Immersive blue architectural lighting"
+                        fetchpriority="high"
+                    >
+
+                    <div class="hero-content">
+
+                        <div class="hero-kicker">
+                            <span class="status-dot"></span>
+                            Independent Creative Developer
+                        </div>
+
+                        <h1 class="hero-title">
+                            <em>Thoughtfully</em> Crafted<br>
+                            Digital Experiences
+                        </h1>
+
+                        <p>
+                            I'm Girish Lade — a UI/UX designer, full-stack
+                            developer and founder of LadeStack. Building
+                            digital products where creativity meets technology.
+                        </p>
+
+                        <div class="hero-buttons">
+                            <a href="#projects" class="btn btn-yellow">
+                                Explore My Work ↗
+                            </a>
+
+                            <a href="#about" class="btn btn-white">
+                                About Me
+                            </a>
+                        </div>
+
+                    </div>
+
+                </article>
+
+                <article class="hero-slide" aria-hidden="true" inert>
+
+                    <img
+                        src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=2200&q=85"
+                        alt="Colorful retro-inspired technology installation"
+                        loading="lazy"
+                    >
+
+                    <div class="hero-content">
+
+                        <div class="hero-kicker">
+                            <span class="status-dot"></span>
+                            Founder of LadeStack
+                        </div>
+
+                        <h2 class="hero-title">
+                            <em>Building</em> Products<br>
+                            Without Limits
+                        </h2>
+
+                        <p>
+                            From browser-based development environments
+                            to intelligent productivity utilities, I turn
+                            ambitious ideas into practical web experiences.
+                        </p>
+
+                        <div class="hero-buttons">
+
+                            <a
+                                href="https://ladestack.in/"
+                                class="btn btn-yellow"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                            >
+                                Explore LadeStack ↗
+                            </a>
+
+                            <a href="#development" class="btn btn-white">
+                                Development
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+                <article class="hero-slide" aria-hidden="true" inert>
+
+                    <img
+                        src="https://images.unsplash.com/photo-1558655146-d09347e92766?auto=format&fit=crop&w=2200&q=85"
+                        alt="Creative interface design and visual materials"
+                        loading="lazy"
+                    >
+
+                    <div class="hero-content">
+
+                        <div class="hero-kicker">
+                            <span class="status-dot"></span>
+                            Design × Engineering
+                        </div>
+
+                        <h2 class="hero-title">
+                            <em>Beyond</em> Ordinary<br>
+                            Creative Thinking
+                        </h2>
+
+                        <p>
+                            Exploring bold interfaces, expressive design
+                            systems and meaningful interactions through
+                            experimentation and engineering.
+                        </p>
+
+                        <div class="hero-buttons">
+
+                            <a href="#design" class="btn btn-yellow">
+                                Explore Design ↗
+                            </a>
+
+                            <a
+                                href="https://github.com/girishlade111"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="btn btn-white"
+                            >
+                                View GitHub
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+                <div class="hero-index">
+                    <span id="heroNumber">01</span> / 03
+                </div>
+
+                <div class="hero-counter" aria-label="Select hero slide">
+                    <button class="hero-dot active" data-slide="0" aria-label="Slide 1" aria-pressed="true"></button>
+                    <button class="hero-dot" data-slide="1" aria-label="Slide 2" aria-pressed="false"></button>
+                    <button class="hero-dot" data-slide="2" aria-label="Slide 3" aria-pressed="false"></button>
+                </div>
+
+            </div>
+
+            <button
+                class="slider-arrow hero-arrow hero-prev"
+                id="heroPrev"
+                aria-label="Previous hero slide"
+            >
+                ‹
+            </button>
+
+            <button
+                class="slider-arrow hero-arrow hero-next"
+                id="heroNext"
+                aria-label="Next hero slide"
+            >
+                ›
+            </button>
+
+        </section>
+
+        <!-- =====================================
+             TECHNOLOGIES
+        ====================================== -->
+
+        <section class="tech-section" aria-label="Technologies">
+
+            <p class="eyebrow">
+                Powered by curiosity, creativity and modern technology
+            </p>
+
+            <div class="marquee">
+
+                <div class="marquee-track">
+
+                    <div class="marquee-group">
+                        <span class="tech-logo"><span class="tech-symbol">⚛</span> React</span>
+                        <span class="tech-logo">NEXT.JS</span>
+                        <span class="tech-logo serif">TypeScript</span>
+                        <span class="tech-logo">Astro</span>
+                        <span class="tech-logo mono">GitHub</span>
+                        <span class="tech-logo">HTML5</span>
+                        <span class="tech-logo">LadeStack.</span>
+                    </div>
+
+                    <div class="marquee-group" aria-hidden="true">
+                        <span class="tech-logo"><span class="tech-symbol">⚛</span> React</span>
+                        <span class="tech-logo">NEXT.JS</span>
+                        <span class="tech-logo serif">TypeScript</span>
+                        <span class="tech-logo">Astro</span>
+                        <span class="tech-logo mono">GitHub</span>
+                        <span class="tech-logo">HTML5</span>
+                        <span class="tech-logo">LadeStack.</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- =====================================
+             ABOUT / MANIFESTO
+        ====================================== -->
+
+        <section class="manifesto" id="about">
+
+            <img
+                src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=2400&q=85"
+                alt="People collaborating in a creative workspace"
+                loading="lazy"
+                decoding="async"
+            >
+
+            <div class="manifesto-content reveal">
+
+                <h2 class="section-title">
+                    <em>Exceptional</em><br>
+                    Creative Thinking
+                </h2>
+
+                <p style="max-width:480px;margin-top:20px;font-size:13px;line-height:1.6;text-shadow:0 2px 10px #000;">
+                    Engineer by training. Product builder by choice.
+                    Independent by nature.
+                </p>
+
+            </div>
+
+            <button class="hotspot one" aria-label="UI and UX design" aria-expanded="false">
+                +
+                <span>Human-centered UI/UX</span>
+            </button>
+
+            <button class="hotspot two" aria-label="Full-stack development" aria-expanded="false">
+                +
+                <span>Full-stack development</span>
+            </button>
+
+            <button class="hotspot three" aria-label="Creative engineering" aria-expanded="false">
+                +
+                <span>Creative engineering</span>
+            </button>
+
+            <div class="manifesto-caption">
+                Girish Balaso Lade — India
+            </div>
+
+        </section>
+
+        <!-- =====================================
+             DESIGN GALLERY
+        ====================================== -->
+
+        <section class="gallery-section" id="design">
+
+            <div class="gallery-heading reveal">
+
+                <h2 class="section-title">
+                    Built-In<br>
+                    <em>Aesthetic</em> Mastery
+                </h2>
+
+            </div>
+
+            <div class="carousel" data-initial="1">
+
+                <div class="carousel-viewport" tabindex="0" aria-label="Creative design gallery">
+
+                    <article class="gallery-card">
+
+                        <div class="gallery-art art-space">
+
+                            <img
+                                src="https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=1600&q=82"
+                                alt="Colorful cosmic landscape"
+                                loading="lazy"
+                            >
+
+                            <span class="gallery-label">Visual Exploration / 01</span>
+
+                            <div class="editorial-text">
+                                <small>Beyond the familiar</small>
+                                Infinite<br>Ideas.
+                            </div>
+
+                        </div>
+
+                        <p class="gallery-caption">
+                            Experimental visuals and expressive digital environments
+                        </p>
+
+                    </article>
+
+                    <article class="gallery-card">
+
+                        <div class="gallery-art art-editorial">
+
+                            <img
+                                src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=1800&q=85"
+                                alt="Monochromatic editorial fashion study"
+                                loading="lazy"
+                            >
+
+                            <span class="gallery-label">Art Direction / 02</span>
+
+                            <div class="editorial-text">
+                                <small>Clarity through contrast</small>
+                                Design<br>Beyond Rules.
+                            </div>
+
+                        </div>
+
+                        <p class="gallery-caption">
+                            A creative direction built around contrast and bold typography
+                        </p>
+
+                    </article>
+
+                    <article class="gallery-card">
+
+                        <div class="gallery-art art-blue">
+
+                            <img
+                                src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=1600&q=82"
+                                alt="Experimental technology and neon lighting"
+                                loading="lazy"
+                            >
+
+                            <span class="gallery-label">Digital Experience / 03</span>
+
+                            <div class="editorial-text">
+                                <small>Technology meets imagination</small>
+                                Future<br>Forward.
+                            </div>
+
+                        </div>
+
+                        <p class="gallery-caption">
+                            Exploring visual possibilities through creative technology
+                        </p>
+
+                    </article>
+
+                </div>
+
+                <div class="carousel-controls">
+
+                    <div class="carousel-buttons">
+                        <button class="slider-arrow carousel-prev" aria-label="Previous design">‹</button>
+                        <button class="slider-arrow carousel-next" aria-label="Next design">›</button>
+                    </div>
+
+                    <div class="carousel-dots"></div>
+                    <div class="gallery-number">02 / 03</div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- =====================================
+             DEVELOPMENT GALLERY
+        ====================================== -->
+
+        <section class="gallery-section" id="development">
+
+            <div class="gallery-heading reveal">
+
+                <h2 class="section-title">
+                    <em>Unmatched</em><br>
+                    Creative Engineering
+                </h2>
+
+            </div>
+
+            <div class="carousel" data-initial="1">
+
+                <div class="carousel-viewport" tabindex="0" aria-label="Development projects gallery">
+
+                    <article class="gallery-card">
+
+                        <a
+                            href="https://github.com/girishlade111?tab=repositories"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="gallery-art art-cream"
+                            style="display:grid;"
+                        >
+
+                            <span class="art-orbit"></span>
+                            <span class="art-orbit second"></span>
+                            <span class="art-orbit third"></span>
+
+                            <span class="gallery-label" style="color:#fff;">
+                                Open Source
+                            </span>
+
+                            <div class="abstract-type">
+                                &lt;/&gt;
+                            </div>
+
+                        </a>
+
+                        <p class="gallery-caption">
+                            Explore my GitHub repositories and development experiments ↗
+                        </p>
+
+                    </article>
+
+                    <article class="gallery-card">
+
+                        <a
+                            href="https://code.ladestack.in/"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="gallery-art art-red"
+                        >
+
+                            <span class="gallery-label">GB Coder / Concept Visual</span>
+
+                            <div class="code-window">
+
+                                <div class="window-top">
+                                    <i></i><i></i><i></i>
+                                    <span class="window-title">
+                                        GB Coder — Workspace
+                                    </span>
+                                </div>
+
+                                <div class="window-body">
+
+                                    <div class="code-sidebar">
+                                        <strong>EXPLORER</strong><br>
+                                        ▾ workspace<br>
+                                        &nbsp; ▾ src<br>
+                                        <span class="active-file">
+                                            &nbsp;&nbsp; App.tsx
+                                        </span><br>
+                                        &nbsp;&nbsp; styles.css<br>
+                                        &nbsp; package.json<br>
+                                        &nbsp; index.html<br>
+                                        &nbsp; README.md
+                                    </div>
+
+                                    <div class="code-editor">
+
+                                        <div class="editor-logo">
+                                            <span>✳</span> GB CODER
+                                        </div>
+
+                                        <span class="code-muted">
+                                            // Create without boundaries.
+                                        </span><br>
+
+                                        <span class="code-purple">const</span>
+                                        <span class="code-blue">creator</span>
+                                        = {<br>
+
+                                        &nbsp; name:
+                                        <span class="code-green">"Girish Lade"</span>,<br>
+
+                                        &nbsp; passion:
+                                        <span class="code-green">"Building"</span>,<br>
+
+                                        &nbsp; limits:
+                                        <span class="code-orange">null</span><br>
+
+                                        };<br>
+
+                                        <span class="code-purple">export default</span>
+                                        creator;
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </a>
+
+                        <p class="gallery-caption">
+                            GB Coder — A browser-based development workspace by LadeStack ↗
+                        </p>
+
+                    </article>
+
+                    <article class="gallery-card">
+
+                        <a
+                            href="https://codepen.io/Girish-Lade-the-looper"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="gallery-art art-cobalt"
+                        >
+
+                            <span class="art-orbit"></span>
+                            <span class="art-orbit second"></span>
+
+                            <span class="gallery-label">Creative Coding</span>
+
+                            <div class="abstract-type">
+                                BUILD.
+                            </div>
+
+                        </a>
+
+                        <p class="gallery-caption">
+                            Frontend experiments, interactions and creative coding ↗
+                        </p>
+
+                    </article>
+
+                </div>
+
+                <div class="carousel-controls">
+
+                    <div class="carousel-buttons">
+                        <button class="slider-arrow carousel-prev" aria-label="Previous development project">‹</button>
+                        <button class="slider-arrow carousel-next" aria-label="Next development project">›</button>
+                    </div>
+
+                    <div class="carousel-dots"></div>
+                    <div class="gallery-number">02 / 03</div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- =====================================
+             SELECTED PRODUCTS
+        ====================================== -->
+
+        <section class="gallery-section" id="projects">
+
+            <div class="gallery-heading reveal">
+
+                <h2 class="section-title">
+                    Digital <em>Products</em><br>
+                    Made To Impress
+                </h2>
+
+            </div>
+
+            <div class="carousel" data-initial="1">
+
+                <div class="carousel-viewport" tabindex="0" aria-label="Selected digital products">
+
+                    <article class="gallery-card">
+
+                        <a
+                            class="gallery-art art-utility"
+                            href="https://ladestack.in/"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+
+                            <span class="gallery-label">Product Ecosystem</span>
+
+                            <div class="utility-grid">
+
+                                <div class="utility-tile">
+                                    <b>IMG.</b>
+                                    <small>Image Compressor</small>
+                                </div>
+
+                                <div class="utility-tile">
+                                    <b>CV.</b>
+                                    <small>Swift Resume</small>
+                                </div>
+
+                                <div class="utility-tile">
+                                    <b>LAND.</b>
+                                    <small>Bharat Land Converter</small>
+                                </div>
+
+                                <div class="utility-tile">
+                                    <b>PDF.</b>
+                                    <small>LS PDF</small>
+                                </div>
+
+                            </div>
+
+                        </a>
+
+                        <p class="gallery-caption">
+                            Practical web utilities built around everyday needs ↗
+                        </p>
+
+                    </article>
+
+                    <article class="gallery-card">
+
+                        <a
+                            class="gallery-art art-billboard"
+                            href="https://ladestack.in/"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+
+                            <img
+                                src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1800&q=82"
+                                alt="Modern architectural backdrop for a conceptual LadeStack poster"
+                                loading="lazy"
+                            >
+
+                            <span class="gallery-label">
+                                LadeStack / Concept Campaign
+                            </span>
+
+                            <div class="poster">
+
+                                <div class="poster-top">
+                                    <span>Independent</span>
+                                    <span>GL / 111</span>
+                                </div>
+
+                                <h3>
+                                    BUILD<br>
+                                    WHAT<br>
+                                    MATTERS.
+                                </h3>
+
+                                <div class="poster-art">
+                                    <span class="poster-circle"></span>
+                                    <span class="poster-circle"></span>
+                                    <span class="poster-circle"></span>
+                                    <strong>LS.</strong>
+                                </div>
+
+                                <div class="poster-bottom">
+                                    LadeStack — Digital Products
+                                </div>
+
+                            </div>
+
+                        </a>
+
+                        <p class="gallery-caption">
+                            LadeStack — An independent ecosystem of digital products ↗
+                        </p>
+
+                    </article>
+
+                    <article class="gallery-card">
+
+                        <a
+                            class="gallery-art art-document"
+                            href="https://pdf.ladestack.in/"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+
+                            <span class="gallery-label">LS PDF / MD2PDF</span>
+
+                            <div class="document-stack">
+
+                                <div class="paper back"></div>
+
+                                <div class="paper">
+
+                                    <h3>MAKE<br>IT SIMPLE.</h3>
+
+                                    <small>Documents without friction.</small>
+
+                                    <div class="paper-line"></div>
+                                    <div class="paper-line"></div>
+                                    <div class="paper-line short"></div>
+                                    <div class="paper-line"></div>
+                                    <div class="paper-line short"></div>
+
+                                    <div class="paper-footer">
+                                        LS PDF ↗
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </a>
+
+                        <p class="gallery-caption">
+                            LS PDF and MD2PDF — Streamlined document workflows ↗
+                        </p>
+
+                    </article>
+
+                </div>
+
+                <div class="carousel-controls">
+
+                    <div class="carousel-buttons">
+                        <button class="slider-arrow carousel-prev" aria-label="Previous product">‹</button>
+                        <button class="slider-arrow carousel-next" aria-label="Next product">›</button>
+                    </div>
+
+                    <div class="carousel-dots"></div>
+                    <div class="gallery-number">02 / 03</div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- =====================================
+             CREATIVE STYLE COLLAGE
+        ====================================== -->
+
+        <section class="creative-section" id="creative">
+
+            <div class="reveal">
+
+                <h2 class="section-title">
+                    Consistent Styles<br>
+                    <em>Without</em> Boundaries
+                </h2>
+
+                <p class="section-description">
+                    Every project is an opportunity to explore a new
+                    visual language. Blending design, technology and
+                    imagination into a cohesive creative experience.
+                </p>
+
+            </div>
+
+            <div class="style-swatches" aria-label="Change collage color palette">
+
+                <button
+                    class="style-swatch active"
+                    data-color="#dc168b"
+                    aria-label="Magenta color palette"
+                    aria-pressed="true"
+                >
+                    <img
+                        src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=180&q=70"
+                        alt=""
+                        loading="lazy"
+                    >
+                </button>
+
+                <button
+                    class="style-swatch"
+                    data-color="#e49426"
+                    aria-label="Amber color palette"
+                    aria-pressed="false"
+                >
+                    <img
+                        src="https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=180&q=70"
+                        alt=""
+                        loading="lazy"
+                    >
+                </button>
+
+                <button
+                    class="style-swatch"
+                    data-color="#169bdf"
+                    aria-label="Blue color palette"
+                    aria-pressed="false"
+                >
+                    <img
+                        src="https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=180&q=70"
+                        alt=""
+                        loading="lazy"
+                    >
+                </button>
+
+            </div>
+
+            <div class="collage" id="styleCollage">
+
+                <div class="collage-column">
+
+                    <div class="collage-item">
+                        <img
+                            src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=600&q=75"
+                            alt="Fashion editorial inspiration"
+                            loading="lazy"
+                        >
+                    </div>
+
+                    <div class="collage-item tall">
+                        <img
+                            src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=600&q=75"
+                            alt="Landscape photography inspiration"
+                            loading="lazy"
+                        >
+                    </div>
+
+                </div>
+
+                <div class="collage-column">
+
+                    <div class="collage-item short">
+                        <img
+                            src="https://images.unsplash.com/photo-1523726491678-bf852e717f6a?auto=format&fit=crop&w=600&q=75"
+                            alt="Design workspace"
+                            loading="lazy"
+                        >
+                    </div>
+
+                    <div class="collage-item">
+                        <img
+                            src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=600&q=75"
+                            alt="Modern architecture"
+                            loading="lazy"
+                        >
+                    </div>
+
+                    <div class="collage-item short collage-word">
+                        Create.
+                    </div>
+
+                </div>
+
+                <div class="collage-column">
+
+                    <div class="collage-item short">
+                        <img
+                            src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=600&q=75"
+                            alt="Digital technology"
+                            loading="lazy"
+                        >
+                    </div>
+
+                    <div class="collage-item tall">
+                        <img
+                            src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=600&q=75"
+                            alt="Editorial fashion photography"
+                            loading="lazy"
+                        >
+                    </div>
+
+                </div>
+
+                <div class="collage-column">
+
+                    <div class="collage-item tall">
+                        <img
+                            src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=600&q=75"
+                            alt="Expressive portrait photography"
+                            loading="lazy"
+                        >
+                    </div>
+
+                    <div class="collage-item short">
+                        <img
+                            src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=600&q=75"
+                            alt="Electronic engineering"
+                            loading="lazy"
+                        >
+                    </div>
+
+                </div>
+
+                <div class="collage-column">
+
+                    <div class="collage-item short collage-word">
+                        Innovate.
+                    </div>
+
+                    <div class="collage-item tall">
+                        <img
+                            src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=600&q=75"
+                            alt="Mobile technology product study"
+                            loading="lazy"
+                        >
+                    </div>
+
+                </div>
+
+                <div class="collage-column">
+
+                    <div class="collage-item tall">
+                        <img
+                            src="https://images.unsplash.com/photo-1506794778202-cbf6c124ff5f?auto=format&fit=crop&w=600&q=75"
+                            alt="Editorial portrait study"
+                            loading="lazy"
+                        >
+                    </div>
+
+                    <div class="collage-item short">
+                        <img
+                            src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=600&q=75"
+                            alt="Automotive design inspiration"
+                            loading="lazy"
+                        >
+                    </div>
+
+                </div>
+
+                <div class="collage-column">
+
+                    <div class="collage-item">
+                        <img
+                            src="https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=600&q=75"
+                            alt="Colorful night atmosphere"
+                            loading="lazy"
+                        >
+                    </div>
+
+                    <div class="collage-item">
+                        <img
+                            src="https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=600&q=75"
+                            alt="Abstract cosmic forms"
+                            loading="lazy"
+                        >
+                    </div>
+
+                    <div class="collage-item short collage-word">
+                        Build.
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- =====================================
+             PHILOSOPHY
+        ====================================== -->
+
+        <section class="principles" aria-label="My creative philosophy">
+
+            <div class="principle-brands reveal">
+                <span>DESIGN.</span>
+                <span>Engineering</span>
+                <span>Creative<br>Technology</span>
+            </div>
+
+            <div class="principle-track" tabindex="0">
+
+                <article class="principle-card">
+
+                    <p>
+                        A great interface should feel intuitive before
+                        it needs to be explained. Design is about
+                        understanding people, not just arranging pixels.
+                    </p>
+
+                    <div>
+                        <h3>Design With Purpose</h3>
+                        <small>01 / UI & UX Philosophy</small>
+                    </div>
+
+                </article>
+
+                <article class="principle-card">
+
+                    <p>
+                        Code is a creative medium. The right combination
+                        of engineering and imagination can transform
+                        a simple idea into a meaningful experience.
+                    </p>
+
+                    <div>
+                        <h3>Engineer Creatively</h3>
+                        <small>02 / Development Philosophy</small>
+                    </div>
+
+                </article>
+
+                <article class="principle-card">
+
+                    <p>
+                        Build tools that remove friction, simplify
+                        everyday workflows and make useful technology
+                        more approachable.
+                    </p>
+
+                    <div>
+                        <h3>Make It Useful</h3>
+                        <small>03 / Product Philosophy</small>
+                    </div>
+
+                </article>
+
+                <article class="principle-card">
+
+                    <p>
+                        Curiosity is the starting point. Keep learning,
+                        experimenting and improving through every
+                        new project.
+                    </p>
+
+                    <div>
+                        <h3>Never Stop Exploring</h3>
+                        <small>04 / Creative Philosophy</small>
+                    </div>
+
+                </article>
+
+            </div>
+
+        </section>
+
+        <!-- =====================================
+             PURPLE CTA
+        ====================================== -->
+
+        <section class="studio" id="contact">
+
+            <div class="reveal">
+
+                <h2 class="section-title">
+                    Let's <em>Build</em><br>
+                    Something Extraordinary
+                </h2>
+
+                <p class="section-description">
+                    Explore LadeStack, discover independent digital
+                    products, or connect with me to discuss ideas at
+                    the intersection of design and technology.
+                </p>
+
+                <a href="mailto:admin@ladestack.in" class="btn btn-black">
+                    Get In Touch <span class="arrow">↗</span>
+                </a>
+
+            </div>
+
+            <a
+                class="studio-stage reveal"
+                href="https://ladestack.in/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Explore the LadeStack website"
+            >
+
+                <div class="studio-grid"></div>
+
+                <div class="studio-art">
+
+                    <div class="studio-orbit"></div>
+                    <div class="studio-orbit"></div>
+                    <div class="studio-orbit"></div>
+
+                    <div class="floating-star one">✳</div>
+                    <div class="floating-star two">✦</div>
+
+                    <div class="studio-emblem">
+                        <strong>GL.111</strong>
+                        <small>CREATE WITHOUT LIMITS</small>
+                    </div>
+
+                </div>
+
+                <div class="studio-meta">
+                    <span>Independent Creative Studio</span>
+                    <span>Explore LadeStack ↗</span>
+                </div>
+
+            </a>
+
+        </section>
+
+    </main>
+
+    <!-- =========================================
+         FOOTER
+    ========================================== -->
+
+    <footer class="footer">
+
+        <div class="footer-grid">
+
+            <div class="footer-column">
+
+                <h3>Explore Products</h3>
+
+                <a href="https://ladestack.in/" target="_blank" rel="noopener noreferrer">
+                    LadeStack
+                </a>
+
+                <a href="https://code.ladestack.in/" target="_blank" rel="noopener noreferrer">
+                    GB Coder
+                </a>
+
+                <a href="https://pdf.ladestack.in/" target="_blank" rel="noopener noreferrer">
+                    LS PDF
+                </a>
+
+                <a href="https://md2pdf.ladestack.in/" target="_blank" rel="noopener noreferrer">
+                    MD2PDF
+                </a>
+
+                <a href="https://resume.ladestack.in/" target="_blank" rel="noopener noreferrer">
+                    Swift Resume
+                </a>
+
+                <a href="https://img.ladestack.in/" target="_blank" rel="noopener noreferrer">
+                    LS Image Compressor
+                </a>
+
+                <a href="https://land.ladestack.in/" target="_blank" rel="noopener noreferrer">
+                    Bharat Land Converter
+                </a>
+
+                <h3 class="subheading">About</h3>
+
+                <p>
+                    Girish Balaso Lade is an independent UI/UX designer,
+                    full-stack developer and founder of LadeStack.
+                    Creating thoughtful digital experiences from India.
+                </p>
+
+            </div>
+
+            <div class="footer-column">
+
+                <h3>Expertise</h3>
+
+                <a href="#design">UI/UX Design</a>
+                <a href="#development">Frontend Development</a>
+                <a href="#development">Full-Stack Development</a>
+                <a href="#creative">Creative Direction</a>
+                <a href="#projects">Product Development</a>
+                <a href="#creative">Design Experiments</a>
+
+                <h3 class="subheading">Technologies</h3>
+
+                <a href="#development">React</a>
+                <a href="#development">Next.js</a>
+                <a href="#development">TypeScript</a>
+                <a href="#development">Astro</a>
+                <a href="#development">JavaScript</a>
+
+            </div>
+
+            <div class="footer-column">
+
+                <h3>Discover</h3>
+
+                <a href="#home">Home</a>
+                <a href="#about">About Me</a>
+                <a href="#design">Design</a>
+                <a href="#development">Development</a>
+                <a href="#projects">Selected Projects</a>
+                <a href="#creative">Experiments</a>
+                <a href="#contact">Contact</a>
+
+                <h3 class="subheading">Resources</h3>
+
+                <a href="https://github.com/girishlade111?tab=repositories" target="_blank" rel="noopener noreferrer">
+                    GitHub Repositories
+                </a>
+
+                <a href="https://codepen.io/Girish-Lade-the-looper" target="_blank" rel="noopener noreferrer">
+                    CodePen Experiments
+                </a>
+
+                <a href="https://unsplash.com/" target="_blank" rel="noopener noreferrer">
+                    Photography — Unsplash
+                </a>
+
+            </div>
+
+            <div class="footer-column">
+
+                <h3>Follow Me</h3>
+
+                <a href="https://github.com/girishlade111" target="_blank" rel="noopener noreferrer">
+                    GitHub ↗
+                </a>
+
+                <a href="https://www.linkedin.com/in/girish-lade/" target="_blank" rel="noopener noreferrer">
+                    LinkedIn ↗
+                </a>
+
+                <a href="https://www.instagram.com/girish_lade_/" target="_blank" rel="noopener noreferrer">
+                    Instagram ↗
+                </a>
+
+                <a href="https://codepen.io/Girish-Lade-the-looper" target="_blank" rel="noopener noreferrer">
+                    CodePen ↗
+                </a>
+
+                <a href="mailto:admin@ladestack.in">
+                    Email ↗
+                </a>
+
+                <a
+                    class="footer-badge"
+                    href="https://github.com/girishlade111"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    <small>Explore my work on</small>
+                    <b>◉ GitHub ↗</b>
+                </a>
+
+                <a
+                    class="footer-badge"
+                    href="https://ladestack.in/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    style="margin-top:10px!important;"
+                >
+                    <small>Discover the ecosystem</small>
+                    <b>✳ LadeStack ↗</b>
+                </a>
+
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+
+            <span>
+                © <span id="copyrightYear">2026</span> Girish Lade.
+                All rights reserved.
+            </span>
+
+            <span>
+                Designed with purpose. Built with curiosity.
+            </span>
+
+            <button id="backToTop">
+                Back to top ↑
+            </button>
+
+        </div>
+
+        <a href="#home" class="giant-wordmark" aria-label="Girish Lade — back to home">
+
+            <svg
+                viewBox="0 0 1400 250"
+                xmlns="http://www.w3.org/2000/svg"
+                aria-hidden="true"
+            >
+
+                <text
+                    x="0"
+                    y="220"
+                    textLength="1400"
+                    lengthAdjust="spacingAndGlyphs"
+                    fill="#ffffff"
+                    font-family="Barlow Condensed, Impact, sans-serif"
+                    font-size="300"
+                    font-weight="900"
+                    font-style="italic"
+                >GIRISH LADE</text>
+
+            </svg>
+
+        </a>
+
+    </footer>
+
+    <!-- =========================================
+         JAVASCRIPT
+    ========================================== -->
+
+    <script>
+
+        (() => {
+
+            "use strict";
+
+            const reducedMotion = window.matchMedia(
+                "(prefers-reduced-motion: reduce)"
+            ).matches;
+
+            /* =================================
+               MOBILE NAVIGATION
+            ================================= */
+
+            const menuToggle = document.getElementById("menuToggle");
+            const mobileMenu = document.getElementById("mobileMenu");
+
+            function closeMenu() {
+
+                mobileMenu.classList.remove("open");
+                document.body.classList.remove("menu-open");
+
+                menuToggle.setAttribute("aria-expanded", "false");
+                menuToggle.setAttribute("aria-label", "Open navigation");
+                mobileMenu.setAttribute("aria-hidden", "true");
+
+                menuToggle.textContent = "☰";
+
+            }
+
+            function openMenu() {
+
+                mobileMenu.classList.add("open");
+                document.body.classList.add("menu-open");
+
+                menuToggle.setAttribute("aria-expanded", "true");
+                menuToggle.setAttribute("aria-label", "Close navigation");
+                mobileMenu.setAttribute("aria-hidden", "false");
+
+                menuToggle.textContent = "×";
+
+            }
+
+            menuToggle.addEventListener("click", () => {
+
+                const isOpen =
+                    menuToggle.getAttribute("aria-expanded") === "true";
+
+                isOpen ? closeMenu() : openMenu();
+
+            });
+
+            mobileMenu.querySelectorAll("a").forEach(link => {
+
+                link.addEventListener("click", closeMenu);
+
+            });
+
+            document.addEventListener("keydown", event => {
+
+                if (event.key === "Escape") {
+
+                    closeMenu();
+
+                }
+
+            });
+
+            window.addEventListener("resize", () => {
+
+                if (window.innerWidth > 850) {
+
+                    closeMenu();
+
+                }
+
+            });
+
+            /* =================================
+               HERO SLIDER
+            ================================= */
+
+            const heroStage = document.getElementById("heroStage");
+
+            const heroSlides = Array.from(
+                document.querySelectorAll(".hero-slide")
+            );
+
+            const heroDots = Array.from(
+                document.querySelectorAll(".hero-dot")
+            );
+
+            const heroNumber = document.getElementById("heroNumber");
+
+            let activeHero = 0;
+            let heroTimer = null;
+            let heroInteracted = false;
+
+            function showHero(index) {
+
+                activeHero =
+                    (index + heroSlides.length) % heroSlides.length;
+
+                heroSlides.forEach((slide, i) => {
+
+                    const isActive = i === activeHero;
+
+                    slide.classList.toggle("active", isActive);
+                    slide.setAttribute("aria-hidden", String(!isActive));
+                    slide.inert = !isActive;
+
+                });
+
+                heroDots.forEach((dot, i) => {
+
+                    const isActive = i === activeHero;
+
+                    dot.classList.toggle("active", isActive);
+                    dot.setAttribute("aria-pressed", String(isActive));
+
+                });
+
+                heroNumber.textContent = String(activeHero + 1)
+                    .padStart(2, "0");
+
+            }
+
+            function stopHeroTimer() {
+
+                clearInterval(heroTimer);
+                heroTimer = null;
+
+            }
+
+            function startHeroTimer() {
+
+                stopHeroTimer();
+
+                if (
+                    reducedMotion ||
+                    heroInteracted ||
+                    document.hidden
+                ) return;
+
+                heroTimer = setInterval(() => {
+
+                    showHero(activeHero + 1);
+
+                }, 6500);
+
+            }
+
+            function selectHero(index) {
+
+                heroInteracted = true;
+
+                stopHeroTimer();
+                showHero(index);
+
+            }
+
+            document.getElementById("heroPrev")
+                .addEventListener("click", () => {
+
+                    selectHero(activeHero - 1);
+
+                });
+
+            document.getElementById("heroNext")
+                .addEventListener("click", () => {
+
+                    selectHero(activeHero + 1);
+
+                });
+
+            heroDots.forEach(dot => {
+
+                dot.addEventListener("click", () => {
+
+                    selectHero(Number(dot.dataset.slide));
+
+                });
+
+            });
+
+            heroStage.addEventListener("mouseenter", stopHeroTimer);
+            heroStage.addEventListener("mouseleave", startHeroTimer);
+
+            heroStage.addEventListener("focusin", stopHeroTimer);
+
+            heroStage.addEventListener("focusout", event => {
+
+                if (!heroStage.contains(event.relatedTarget)) {
+
+                    startHeroTimer();
+
+                }
+
+            });
+
+            document.addEventListener("visibilitychange", () => {
+
+                document.hidden ? stopHeroTimer() : startHeroTimer();
+
+            });
+
+            let heroTouchStart = 0;
+
+            heroStage.addEventListener("touchstart", event => {
+
+                heroTouchStart = event.changedTouches[0].clientX;
+
+            }, { passive: true });
+
+            heroStage.addEventListener("touchend", event => {
+
+                const difference =
+                    heroTouchStart - event.changedTouches[0].clientX;
+
+                if (Math.abs(difference) > 50) {
+
+                    selectHero(
+                        activeHero + (difference > 0 ? 1 : -1)
+                    );
+
+                }
+
+            }, { passive: true });
+
+            showHero(0);
+            startHeroTimer();
+
+            /* =================================
+               REUSABLE PROJECT CAROUSELS
+            ================================= */
+
+            document.querySelectorAll(".carousel").forEach(carousel => {
+
+                const viewport = carousel.querySelector(".carousel-viewport");
+
+                const cards = Array.from(
+                    viewport.querySelectorAll(".gallery-card")
+                );
+
+                const previous = carousel.querySelector(".carousel-prev");
+                const next = carousel.querySelector(".carousel-next");
+
+                const dotsContainer = carousel.querySelector(".carousel-dots");
+                const number = carousel.querySelector(".gallery-number");
+
+                let active = Math.min(
+                    Number(carousel.dataset.initial || 0),
+                    cards.length - 1
+                );
+
+                let scrollFrame = null;
+
+                const dots = cards.map((card, index) => {
+
+                    const button = document.createElement("button");
+
+                    button.className = "carousel-dot";
+
+                    button.setAttribute(
+                        "aria-label",
+                        `Go to item ${index + 1}`
+                    );
+
+                    button.addEventListener("click", () => {
+
+                        goTo(index);
+
+                    });
+
+                    dotsContainer.appendChild(button);
+
+                    return button;
+
+                });
+
+                function updateIndicators() {
+
+                    dots.forEach((dot, index) => {
+
+                        const selected = index === active;
+
+                        dot.classList.toggle("active", selected);
+                        dot.setAttribute("aria-pressed", String(selected));
+
+                    });
+
+                    number.textContent =
+                        `${String(active + 1).padStart(2, "0")} / ${String(cards.length).padStart(2, "0")}`;
+
+                }
+
+                function goTo(index, instant = false) {
+
+                    active = (index + cards.length) % cards.length;
+
+                    const card = cards[active];
+
+                    const viewportRect =
+                        viewport.getBoundingClientRect();
+
+                    const cardRect = card.getBoundingClientRect();
+
+                    const target =
+                        viewport.scrollLeft +
+                        cardRect.left -
+                        viewportRect.left -
+                        (viewport.clientWidth - card.clientWidth) / 2;
+
+                    viewport.scrollTo({
+
+                        left: target,
+
+                        behavior:
+                            instant || reducedMotion
+                                ? "instant"
+                                : "smooth"
+
+                    });
+
+                    updateIndicators();
+
+                }
+
+                function findNearestCard() {
+
+                    const bounds = viewport.getBoundingClientRect();
+
+                    const center =
+                        bounds.left + viewport.clientWidth / 2;
+
+                    let minimum = Infinity;
+                    let nearest = active;
+
+                    cards.forEach((card, index) => {
+
+                        const rectangle =
+                            card.getBoundingClientRect();
+
+                        const cardCenter =
+                            rectangle.left + rectangle.width / 2;
+
+                        const distance =
+                            Math.abs(cardCenter - center);
+
+                        if (distance < minimum) {
+
+                            minimum = distance;
+                            nearest = index;
+
+                        }
+
+                    });
+
+                    active = nearest;
+                    updateIndicators();
+
+                }
+
+                previous.addEventListener("click", () => {
+
+                    goTo(active - 1);
+
+                });
+
+                next.addEventListener("click", () => {
+
+                    goTo(active + 1);
+
+                });
+
+                viewport.addEventListener("scroll", () => {
+
+                    if (scrollFrame) {
+
+                        cancelAnimationFrame(scrollFrame);
+
+                    }
+
+                    scrollFrame = requestAnimationFrame(findNearestCard);
+
+                }, { passive: true });
+
+                viewport.addEventListener("keydown", event => {
+
+                    if (event.key === "ArrowLeft") {
+
+                        event.preventDefault();
+                        goTo(active - 1);
+
+                    }
+
+                    if (event.key === "ArrowRight") {
+
+                        event.preventDefault();
+                        goTo(active + 1);
+
+                    }
+
+                });
+
+                window.addEventListener("resize", () => {
+
+                    goTo(active, true);
+
+                });
+
+                requestAnimationFrame(() => {
+
+                    goTo(active, true);
+
+                });
+
+                updateIndicators();
+
+            });
+
+            /* =================================
+               INTERACTIVE COLOR PALETTES
+            ================================= */
+
+            const styleCollage = document.getElementById("styleCollage");
+
+            const styleSwatches = Array.from(
+                document.querySelectorAll(".style-swatch")
+            );
+
+            styleSwatches.forEach(swatch => {
+
+                swatch.addEventListener("click", () => {
+
+                    styleSwatches.forEach(item => {
+
+                        const isActive = item === swatch;
+
+                        item.classList.toggle("active", isActive);
+
+                        item.setAttribute(
+                            "aria-pressed",
+                            String(isActive)
+                        );
+
+                    });
+
+                    styleCollage.style.setProperty(
+                        "--tint",
+                        swatch.dataset.color
+                    );
+
+                });
+
+            });
+
+            /* =================================
+               INTERACTIVE MANIFESTO HOTSPOTS
+            ================================= */
+
+            const hotspots = Array.from(
+                document.querySelectorAll(".hotspot")
+            );
+
+            hotspots.forEach(hotspot => {
+
+                hotspot.addEventListener("click", () => {
+
+                    const wasOpen =
+                        hotspot.classList.contains("is-open");
+
+                    hotspots.forEach(item => {
+
+                        item.classList.remove("is-open");
+                        item.setAttribute("aria-expanded", "false");
+
+                    });
+
+                    if (!wasOpen) {
+
+                        hotspot.classList.add("is-open");
+                        hotspot.setAttribute("aria-expanded", "true");
+
+                    }
+
+                });
+
+            });
+
+            /* =================================
+               SCROLL REVEAL
+            ================================= */
+
+            if (
+                "IntersectionObserver" in window &&
+                !reducedMotion
+            ) {
+
+                document.documentElement.classList.add("js-ready");
+
+                const observer = new IntersectionObserver(entries => {
+
+                    entries.forEach(entry => {
+
+                        if (entry.isIntersecting) {
+
+                            entry.target.classList.add("visible");
+                            observer.unobserve(entry.target);
+
+                        }
+
+                    });
+
+                }, {
+
+                    threshold: 0.08
+
+                });
+
+                document.querySelectorAll(".reveal").forEach(element => {
+
+                    observer.observe(element);
+
+                });
+
+            }
+
+            /* =================================
+               SCROLL PROGRESS
+            ================================= */
+
+            const progress = document.getElementById("scrollProgress");
+
+            let progressFrame = null;
+
+            function updateProgress() {
+
+                const maximum =
+                    document.documentElement.scrollHeight -
+                    window.innerHeight;
+
+                const percentage = maximum > 0
+                    ? Math.min(100, Math.max(
+                        0,
+                        window.scrollY / maximum * 100
+                    ))
+                    : 0;
+
+                progress.style.width = `${percentage}%`;
+
+            }
+
+            window.addEventListener("scroll", () => {
+
+                if (progressFrame) {
+
+                    cancelAnimationFrame(progressFrame);
+
+                }
+
+                progressFrame = requestAnimationFrame(updateProgress);
+
+            }, { passive: true });
+
+            window.addEventListener("resize", updateProgress);
+
+            updateProgress();
+
+            /* =================================
+               BACK TO TOP
+            ================================= */
+
+            document.getElementById("backToTop")
+                .addEventListener("click", () => {
+
+                    window.scrollTo({
+
+                        top: 0,
+                        behavior: reducedMotion ? "instant" : "smooth"
+
+                    });
+
+                });
+
+            /* =================================
+               EXTERNAL IMAGE FALLBACKS
+            ================================= */
+
+            document.querySelectorAll("img").forEach(image => {
+
+                function handleImageError() {
+
+                    image.style.visibility = "hidden";
+
+                }
+
+                image.addEventListener(
+                    "error",
+                    handleImageError,
+                    { once: true }
+                );
+
+                if (image.complete && image.naturalWidth === 0) {
+
+                    handleImageError();
+
+                }
+
+            });
+
+            /* =================================
+               DYNAMIC COPYRIGHT YEAR
+            ================================= */
+
+            document.getElementById("copyrightYear").textContent =
+                new Date().getFullYear();
+
+        })();
+
+    </script>
+
+</body>
+</html>
